@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🌍 Global Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-200 transition-colors duration-300;
+}
+
+/* Hide scrollbar for a clean UI */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6, #9333ea);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============================= */
+/* 💫 NAVBAR */
+.navbar {
+  @apply fixed top-0 w-full bg-white dark:bg-gray-900 shadow-md z-50 flex justify-between items-center px-8 py-4 transition-all;
+}
+.navbar a {
+  @apply text-gray-800 dark:text-gray-200 hover:text-blue-500 transition font-medium;
+}
+
+/* ============================= */
+/* 🌈 HERO SECTION */
+.hero-section {
+  @apply h-screen flex flex-col justify-center items-center text-center text-white;
+  background: linear-gradient(135deg, #3b82f6, #9333ea, #06b6d4);
+  background-size: 400% 400%;
+  animation: gradientMove 8s ease infinite;
+}
+.hero-section h1 {
+  @apply text-5xl md:text-7xl font-bold mb-4;
+}
+.hero-section p {
+  @apply text-lg md:text-2xl mb-6 opacity-90;
+}
+.hero-section button {
+  @apply bg-white text-blue-600 font-semibold py-3 px-8 rounded-full hover:bg-blue-100 transition;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================= */
+/* 👤 ABOUT SECTION */
+.about-section {
+  @apply py-24 px-8 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200;
+}
+.about-section h2 {
+  @apply text-4xl font-bold mb-8 text-center;
+}
+.about-img {
+  @apply w-64 h-64 rounded-full shadow-xl border-4 border-blue-500 mx-auto mb-6;
+}
+.about-section p {
+  @apply text-lg leading-relaxed text-center max-w-3xl mx-auto;
+}
+
+/* ============================= */
+/* ⚡ SKILLS SECTION */
+.skills-section {
+  @apply py-24 px-8 text-gray-800 dark:text-gray-200;
+  background: linear-gradient(135deg, #dbeafe, #ede9fe, #cffafe);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.skill-card {
+  @apply flex flex-col items-center gap-3 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg transition transform hover:scale-105;
+}
+
+/* ============================= */
+/* 🚀 PROJECTS SECTION */
+.projects-section {
+  @apply py-24 px-8 bg-gradient-to-tr from-purple-50 to-blue-100 dark:from-gray-800 dark:to-gray-900;
+}
+.projects-section h2 {
+  @apply text-4xl font-bold mb-10 text-center;
+}
+.project-card {
+  @apply bg-white dark:bg-gray-900 rounded-xl shadow-lg overflow-hidden transition-transform hover:scale-105;
+}
+.project-card img {
+  @apply w-full h-56 object-cover;
+}
+.project-card h3 {
+  @apply text-xl font-semibold mb-2;
+}
+.project-card p {
+  @apply text-gray-600 dark:text-gray-400 mb-4;
+}
+.project-links a {
+  @apply text-blue-600 dark:text-blue-400 font-semibold hover:underline;
+}
+
+/* ============================= */
+/* ✉️ CONTACT SECTION */
+.contact-section {
+  @apply py-24 px-8 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200;
+}
+.contact-section h2 {
+  @apply text-4xl font-bold mb-10 text-center;
+}
+.contact-form {
+  @apply max-w-xl mx-auto flex flex-col gap-6 bg-gray-50 dark:bg-gray-800 p-8 rounded-xl shadow-lg;
+}
+.contact-form input,
+.contact-form textarea {
+  @apply p-3 rounded border border-gray-300 dark:border-gray-700 focus:ring-2 focus:ring-blue-500 outline-none;
+}
+.contact-form button {
+  @apply bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition;
+}
+
+/* ============================= */
+/* ⚓ FOOTER */
+.footer {
+  @apply py-6 bg-gray-900 text-gray-300 flex flex-col items-center gap-3 border-t border-gray-700;
+}
+.footer a {
+  @apply hover:text-blue-400 transform hover:scale-110 transition;
+}
+.footer p {
+  @apply text-sm opacity-70;
+}
+
+/* ============================= */
+/* 🌟 ANIMATIONS */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 1s ease-in-out;
+}
